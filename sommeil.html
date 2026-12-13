@@ -7,7 +7,7 @@
   <meta name="description" content="Troubles du sommeil : insomnie, apnée du sommeil, parasomnies, troubles du rythme. Consultation avec le Dr Julien Lagana, médecin généraliste à La Grande-Motte.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&family=Roboto:wght@400;500;700&family=Lilita+One&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script src="menu.js" defer></script>
 </head>
@@ -38,7 +38,6 @@
   <!-- HERO -->
   <section class="hero">
     <img src="images/slide-sommeil.jpg" alt="Sommeil">
-    <div class="overlay"></div>
     <div class="content">
       <div class="fil-ariane"><a href="index.html">Accueil</a> / Sommeil</div>
       <h1>Sommeil</h1>
@@ -91,44 +90,47 @@
       <p class="section-subtitle">Les troubles du sommeil sont fréquents, et vous n'êtes pas seul</p>
 
       <div class="chiffres-grid">
+        <!-- Apnée du sommeil en 1re position -->
         <div class="chiffre-card">
           <div class="chiffre-haut">
-            <span class="chiffre-badge">Santé publique France, Baromètre 2024</span>
-            <div class="chiffre-valeur">33 %</div>
-          </div>
-          <div class="chiffre-bas">
-            <div class="chiffre-fleche"><svg viewBox="0 0 24 24" fill="none" stroke="#0F7B5F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17M5 13l7 7 7-7"/></svg></div>
-            des adultes de 18 à 79 ans déclarent une plainte d'insomnie (difficultés d'endormissement ou réveils nocturnes).
-          </div>
-        </div>
-        <div class="chiffre-card">
-          <div class="chiffre-haut">
-            <span class="chiffre-badge">Santé publique France</span>
-            <div class="chiffre-valeur">15 %</div>
-          </div>
-          <div class="chiffre-bas">
-            <div class="chiffre-fleche"><svg viewBox="0 0 24 24" fill="none" stroke="#0F7B5F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17M5 13l7 7 7-7"/></svg></div>
-            des adultes souffrent d'insomnie au sens clinique, c'est-à-dire durable et avec un retentissement dans la journée.
-          </div>
-        </div>
-        <div class="chiffre-card">
-          <div class="chiffre-haut">
-            <span class="chiffre-badge">Santé publique France, Baromètre 2024</span>
-            <div class="chiffre-valeur">21,5 %</div>
-          </div>
-          <div class="chiffre-bas">
-            <div class="chiffre-fleche"><svg viewBox="0 0 24 24" fill="none" stroke="#0F7B5F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17M5 13l7 7 7-7"/></svg></div>
-            des adultes de 18 à 79 ans sont considérés comme de courts dormeurs. Le temps de sommeil moyen est de 7 h 32 par 24 h.
-          </div>
-        </div>
-        <div class="chiffre-card">
-          <div class="chiffre-haut">
-            <span class="chiffre-badge">Haute Autorité de santé (HAS)</span>
             <div class="chiffre-valeur">2 à 5 %</div>
+            <span class="chiffre-source">Source : Haute Autorité de santé (HAS)</span>
           </div>
           <div class="chiffre-bas">
             <div class="chiffre-fleche"><svg viewBox="0 0 24 24" fill="none" stroke="#0F7B5F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17M5 13l7 7 7-7"/></svg></div>
             de la population adulte serait concernée par l'apnée du sommeil, et la fréquence augmente avec l'âge.
+            <!-- Ligne secondaire : EN ATTENTE DE VALIDATION par le médecin (à retirer si non validée) -->
+            <p class="chiffre-secondaire"><strong>Au moins 30 %</strong> des plus de 65 ans<span class="chiffre-source">Source : Inserm</span></p>
+          </div>
+        </div>
+        <div class="chiffre-card">
+          <div class="chiffre-haut">
+            <div class="chiffre-valeur">33 %</div>
+            <span class="chiffre-source">Source : Santé publique France, Baromètre 2024</span>
+          </div>
+          <div class="chiffre-bas">
+            <div class="chiffre-fleche"><svg viewBox="0 0 24 24" fill="none" stroke="#0F7B5F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17M5 13l7 7 7-7"/></svg></div>
+            des adultes disent avoir du mal à s'endormir ou se réveiller la nuit.
+          </div>
+        </div>
+        <div class="chiffre-card">
+          <div class="chiffre-haut">
+            <div class="chiffre-valeur">15 %</div>
+            <span class="chiffre-source">Source : Santé publique France</span>
+          </div>
+          <div class="chiffre-bas">
+            <div class="chiffre-fleche"><svg viewBox="0 0 24 24" fill="none" stroke="#0F7B5F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17M5 13l7 7 7-7"/></svg></div>
+            des adultes ont une insomnie chronique : elle dure dans le temps et les gêne dans la journée (fatigue, humeur, concentration).
+          </div>
+        </div>
+        <div class="chiffre-card">
+          <div class="chiffre-haut">
+            <div class="chiffre-valeur">21,5 %</div>
+            <span class="chiffre-source">Source : Santé publique France, Baromètre 2024</span>
+          </div>
+          <div class="chiffre-bas">
+            <div class="chiffre-fleche"><svg viewBox="0 0 24 24" fill="none" stroke="#0F7B5F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17M5 13l7 7 7-7"/></svg></div>
+            des adultes de 18 à 79 ans sont considérés comme de courts dormeurs. Le temps de sommeil moyen est de 7 h 32 par 24 h.
           </div>
         </div>
       </div>
@@ -142,7 +144,8 @@
       <h2 class="section-title">Quand consulter ?</h2>
       <p class="section-subtitle">Quelques situations qui méritent d'en parler avec un médecin</p>
 
-      <ul class="signes-list">
+      <!-- "cinq-lignes" : 9 motifs répartis en 2 colonnes (5 + 4) -->
+      <ul class="signes-list cinq-lignes">
         <li><span class="signe-icon">&#10003;</span><span>Vous mettez plus de 30 minutes à vous endormir, plusieurs nuits par semaine.</span></li>
         <li><span class="signe-icon">&#10003;</span><span>Vous vous réveillez la nuit et avez du mal à vous rendormir.</span></li>
         <li><span class="signe-icon">&#10003;</span><span>Vous ronflez fort, ou votre entourage a remarqué des pauses dans votre respiration.</span></li>
@@ -151,6 +154,7 @@
         <li><span class="signe-icon">&#10003;</span><span>Vous vous réveillez régulièrement avec des maux de tête.</span></li>
         <li><span class="signe-icon">&#10003;</span><span>Vous avez des comportements inhabituels pendant la nuit (marcher, parler, crier).</span></li>
         <li><span class="signe-icon">&#10003;</span><span>Vos horaires de sommeil sont décalés et vous n'arrivez pas à les ajuster.</span></li>
+        <li><span class="signe-icon">&#10003;</span><span>Vous avez des sensations désagréables dans les jambes le soir ou au coucher, avec un besoin irrésistible de les bouger (syndrome des jambes sans repos).</span></li>
       </ul>
       <p class="signes-note">Cette liste n'est pas exhaustive. Si vous vous sentez somnolent au volant, évitez de conduire et parlez-en rapidement à un médecin.</p>
     </div>
@@ -313,6 +317,10 @@
       { texte: "On vous dit que vous ronflez fort ou que votre respiration s'arrête pendant la nuit.", poids: 2 },
       { texte: "Vous avez des moments de somnolence en journée (au travail, devant un écran, en conduisant).", poids: 2, alerte: true },
       { texte: "Vos horaires de coucher et de lever varient fortement d'un jour à l'autre.", poids: 1 },
+      // Syndrome des jambes sans repos
+      { texte: "Le soir ou au coucher, vous ressentez des sensations désagréables dans les jambes (fourmillements, tiraillements, impatiences).", poids: 1 },
+      { texte: "Ces sensations vous obligent à bouger les jambes ou à vous lever, et elles se calment quand vous bougez.", poids: 1 },
+      { texte: "Ces sensations dans les jambes vous empêchent de vous endormir ou vous réveillent la nuit.", poids: 1 },
       { texte: "Vos difficultés de sommeil ont un effet sur votre humeur, votre concentration ou votre quotidien.", poids: 1 }
     ];
 
@@ -322,9 +330,9 @@
       { label: "Non", points: 0 }
     ];
 
-    // Score maximum = 2 x (somme des poids) = 22 (calculé automatiquement)
+    // Score maximum = 2 x (somme des poids) = 28 (calculé automatiquement)
     const SEUIL_MOYEN = 2;   // à partir de ce score : niveau "moyen" (un seul "Oui" suffit, demande du médecin)
-    const SEUIL_ELEVE = 15;  // à partir de ce score : niveau "élevé"
+    const SEUIL_ELEVE = 19;  // à partir de ce score : niveau "élevé" (19/28, même proportion que l'ancien 15/22)
 
     const MESSAGES = {
       faible: {

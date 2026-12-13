@@ -464,8 +464,6 @@ body {
 /* ── HERO ── */
 .hero { position: relative; width: 100%; height: max(560px, calc(100vh - var(--nav-h))); height: max(560px, calc(100svh - var(--nav-h))); overflow: hidden; }
 .hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
-/* Voile coloré supprimé sur la photo du hero : photos d'origine sans retouche */
-.hero .overlay { display: none; }
 /* Lisibilité : petit fond semi-transparent uniquement derrière le bloc de texte */
 .hero .content {
   position: absolute; bottom: 64px; left: 48px; right: 48px;
@@ -528,10 +526,13 @@ body {
 
 /* ── CARTES DES TROUBLES (100 % code) ── */
 .quoi-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+/* Définitions : bloc à fond sable + liseré émeraude à gauche,
+   pour les séparer nettement du bloc d'explication (fond menthe) */
 .quoi-card {
   position: relative; overflow: hidden; border-radius: 18px;
-  background: var(--fond-carte); border: 1px solid rgba(31,61,43,0.10); padding: 28px 26px;
-  display: flex; flex-direction: column; justify-content: center; gap: 14px;
+  background: var(--sable); border: 1px solid rgba(31,61,43,0.10);
+  border-left: 4px solid var(--emeraude); padding: 28px 26px;
+  display: flex; flex-direction: column; justify-content: center; gap: 10px;
 }
 /* grand cercle pâle en fond */
 .quoi-card::before {
@@ -546,17 +547,16 @@ body {
   -webkit-mask-image: radial-gradient(circle at bottom right, #000 0%, transparent 70%);
   mask-image: radial-gradient(circle at bottom right, #000 0%, transparent 70%);
 }
-.quoi-titre, .quoi-texte { position: relative; z-index: 1; background: var(--emeraude); color: #fff; }
+/* Plus de texte blanc sur vert : textes posés directement sur le fond sable */
+.quoi-titre, .quoi-texte { position: relative; z-index: 1; }
+/* Terme défini mis en évidence : émeraude, gras, police des titres (Lora) */
 .quoi-titre {
-  align-self: flex-start; transform: rotate(-1.5deg);
-  font-family: 'Lilita One', 'Lora', Georgia, serif; font-weight: 400;
-  font-size: 26px; letter-spacing: 0.5px; text-transform: uppercase; line-height: 1.15;
-  padding: 14px 32px;
-  clip-path: polygon(0 18%, 3% 0, 96% 8%, 100% 35%, 97% 60%, 100% 90%, 94% 100%, 4% 95%, 1% 70%, 3% 48%);
+  font-family: 'Lora', Georgia, serif; font-weight: 600;
+  font-size: 24px; line-height: 1.25; color: var(--emeraude);
 }
+/* Texte de la définition : vert sombre */
 .quoi-texte {
-  font-size: 15px; line-height: 1.7; padding: 22px 34px;
-  clip-path: polygon(2% 8%, 40% 0, 98% 6%, 100% 30%, 97% 52%, 100% 78%, 96% 100%, 50% 94%, 3% 100%, 0 72%, 3% 46%, 0 22%);
+  font-size: 15px; line-height: 1.7; color: var(--vert-sombre);
 }
 
 /* ── CARTES CHIFFRES (100 % code) ── */
@@ -589,6 +589,19 @@ body {
   display: flex; align-items: center; justify-content: center;
 }
 .chiffre-fleche svg { width: 22px; height: 22px; margin-top: -8px; }
+/* Mention de source, en petit, sous le chiffre (page sommeil) */
+.chiffre-source {
+  display: block; margin-top: 10px; font-size: 12px; line-height: 1.4;
+  color: var(--vert-sombre); opacity: 0.75;
+}
+/* Ligne secondaire sous le texte d'une carte (ex. apnée après 65 ans) */
+.chiffre-secondaire {
+  margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(31,61,43,0.15);
+}
+.chiffre-secondaire strong { color: var(--emeraude); font-weight: 600; }
+.chiffre-secondaire .chiffre-source { margin-top: 4px; }
+/* Hauteur réservée pour 2 lignes de source : les grands chiffres restent alignés d'une carte à l'autre */
+.chiffre-haut .chiffre-source { min-height: 2.8em; }
 
 /* ── CHIFFRES : note ── */
 .chiffres-note { font-size: 13px; color: var(--gris-doux); margin: 28px 0 0; line-height: 1.7; }
@@ -599,6 +612,8 @@ body {
   grid-auto-flow: column;            /* remplit d'abord la colonne de gauche */
   grid-template-rows: repeat(4, auto); /* 4 éléments par colonne */
 }
+/* Variante à 5 lignes par colonne (page sommeil : 9 motifs) */
+.signes-list.cinq-lignes { grid-template-rows: repeat(5, auto); }
 .signes-list li { display: flex; gap: 14px; align-items: flex-start; font-size: 15px; line-height: 1.6; }
 .signe-icon {
   width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0;
@@ -713,8 +728,11 @@ body {
   .hero .content { left: 20px; right: 20px; bottom: 36px; padding: 18px 20px; }
   .hero h1 { font-size: 32px; }
   .quoi-layout { grid-template-columns: 1fr; }
-  .quoi-intro { position: relative; padding: 32px 24px; }
-  .signes-list { grid-template-columns: 1fr; grid-auto-flow: row; grid-template-rows: none; }
+  /* top: 0 : annule le décalage de 96px prévu pour l'ordinateur,
+     qui faisait passer le bloc d'explication sous la 1re définition */
+  .quoi-intro { position: relative; top: 0; padding: 32px 24px; }
+  /* Une seule colonne sur mobile (y compris la variante à 5 lignes) */
+  .signes-list, .signes-list.cinq-lignes { grid-template-columns: 1fr; grid-auto-flow: row; grid-template-rows: none; }
   .quiz { padding: 24px 20px; }
 }
 @media (max-width: 520px) {
