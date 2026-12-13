@@ -13,7 +13,10 @@
   --blanc: #FAFAF7;
   --gris-doux: #8A8A7A;
   --border-light: rgba(31,61,43,0.08);
-  --nav-h: 77px;
+  /* Hauteur du header augmentée (77px → 92px) : utilisée aussi par le hero des pages spécialités */
+  --nav-h: 92px;
+  /* Fond semi-transparent posé uniquement derrière les textes sur photo (vert sombre #1F3D2B à 55 %) */
+  --fond-texte-photo: rgba(31,61,43,0.55);
 }
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body {
@@ -25,25 +28,42 @@ body {
 }
 
 /* ── NAV ── */
+/* Header : fond sable, plus haut, avec un fin trait + ombre légère
+   pour le détacher du fond de page (très proche du sable) */
 .nav {
   display: flex; justify-content: space-between; align-items: center;
-  padding: 16px 48px; background: var(--emeraude);
-  border-bottom: none;
+  padding: 20px 48px; background: var(--sable);
+  border-bottom: 1px solid var(--border-light);
+  box-shadow: 0 2px 12px rgba(31,61,43,0.06);
   position: sticky; top: 0; z-index: 200;
   min-height: var(--nav-h);
 }
-.nav-brand { font-size: 16px; font-weight: 500; color: #fff; }
-.nav-brand span { display: block; font-size: 12px; color: rgba(255,255,255,0.7); font-weight: 400; }
-.nav-links { display: flex; gap: 28px; list-style: none; }
-.nav-links a { text-decoration: none; color: rgba(255,255,255,0.85); font-size: 14px; transition: color 0.2s; }
-.nav-links a:hover { color: #fff; }
+/* Nom du médecin et sous-titre en vert sombre, plus grands */
+.nav-brand { font-size: 18px; font-weight: 500; color: var(--vert-sombre); }
+.nav-brand span { display: block; font-size: 13px; color: var(--vert-sombre); opacity: 0.75; font-weight: 400; }
+/* Liens de navigation : 16px, vert sombre (contraste 10,4:1 sur sable) */
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a { text-decoration: none; color: var(--vert-sombre); font-size: 16px; font-weight: 500; transition: color 0.2s; }
+/* Survol : émeraude (contraste 4,6:1 sur sable, conforme AA) */
+.nav-links a:hover { color: var(--emeraude); }
+/* Bouton « Prendre rendez-vous » : fond émeraude plein, texte blanc (contraste 5,2:1).
+   Aussi utilisé dans la 1re slide du carrousel. */
 .nav-rdv {
-  background: #fff; color: var(--emeraude); padding: 8px 20px;
-  border-radius: 6px; text-decoration: none; font-size: 13px; font-weight: 500;
-  transition: background 0.2s;
+  display: inline-block;
+  background: var(--emeraude); color: #fff; padding: 10px 22px;
+  border-radius: 6px; text-decoration: none; font-size: 14px; font-weight: 600;
+  transition: background 0.2s, box-shadow 0.2s;
 }
-.nav-rdv:hover { background: var(--menthe); }
-.nav-links a[aria-current="page"] { color: #fff; font-weight: 500; }
+/* Survol du bouton : émeraude plus foncé + légère ombre */
+.nav-rdv:hover { background: var(--emeraude-hover); box-shadow: 0 4px 12px rgba(15,123,95,0.25); }
+.nav-rdv:focus-visible { outline: 2px solid var(--vert-sombre); outline-offset: 2px; }
+/* Bouton du header : nettement plus gros */
+.nav > .nav-rdv { padding: 13px 28px; font-size: 15px; }
+/* Lien actif : émeraude + gras + souligné (ne repose pas uniquement sur la couleur) */
+.nav-links a[aria-current="page"] {
+  color: var(--emeraude); font-weight: 600;
+  text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px;
+}
 
 /* Menu burger : caché sur ordinateur */
 .nav-mobile { display: none; }
@@ -52,9 +72,11 @@ body {
 }
 .nav-toggle span {
   display: block; width: 24px; height: 2px; margin: 5px 0; border-radius: 1px;
-  background: #fff; transition: transform 0.2s, opacity 0.2s;
+  /* Barres du burger en vert sombre (le blanc serait invisible sur le sable) */
+  background: var(--vert-sombre); transition: transform 0.2s, opacity 0.2s;
 }
-.nav-toggle:focus-visible { outline: 2px solid var(--menthe); outline-offset: 2px; }
+/* Contour de focus en émeraude (le menthe serait invisible sur le sable) */
+.nav-toggle:focus-visible { outline: 2px solid var(--emeraude); outline-offset: 2px; }
 .nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
 .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
 .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
@@ -124,27 +146,26 @@ body {
 .carousel-slide img {
   width: 100%; height: 100%; object-fit: cover; display: block;
 }
-.carousel-slide .overlay {
-  position: absolute; inset: 0;
-  background: linear-gradient(
-    135deg,
-    rgba(15, 40, 30, 0.65) 0%,
-    rgba(15, 40, 30, 0.35) 50%,
-    rgba(15, 40, 30, 0.15) 100%
-  );
-}
+/* Voile coloré supprimé : le médecin veut ses photos d'origine, sans retouche */
+.carousel-slide .overlay { display: none; }
+/* Lisibilité : petit fond semi-transparent uniquement derrière le bloc de texte
+   (le reste de la photo reste intact) */
 .carousel-slide .content {
   position: absolute; bottom: 80px; left: 48px; right: 48px;
   color: #fff; max-width: 600px;
+  background: var(--fond-texte-photo);
+  padding: 24px 28px; border-radius: 12px;
 }
+/* Ombre portée renforcée sur le titre */
 .carousel-slide .content h1 {
   font-family: 'Lora', Georgia, serif;
   font-size: 44px; font-weight: 400; line-height: 1.15; margin-bottom: 12px;
-  text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+  text-shadow: 0 1px 3px rgba(0,0,0,0.6), 0 2px 16px rgba(0,0,0,0.45);
 }
+/* Ombre portée renforcée sur la phrase */
 .carousel-slide .content p {
-  font-size: 16px; opacity: 0.92; margin-bottom: 24px; line-height: 1.7;
-  text-shadow: 0 1px 8px rgba(0,0,0,0.3);
+  font-size: 16px; opacity: 0.95; margin-bottom: 24px; line-height: 1.7;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.6), 0 1px 10px rgba(0,0,0,0.4);
 }
 .carousel-arrow {
   position: absolute; top: 50%; transform: translateY(-50%);
@@ -185,9 +206,13 @@ body {
   font-size: 15px; color: var(--lagon); font-weight: 600;
   margin-bottom: 20px; line-height: 1.6;
 }
+/* Le bloc texte occupe toute la largeur disponible à côté du portrait */
+.presentation-text { flex: 1; min-width: 0; }
+/* Paragraphes sur toute la largeur (limite de 560px retirée), espacés entre eux */
 .presentation-text p {
-  font-size: 15px; line-height: 1.8; max-width: 560px;
+  font-size: 15px; line-height: 1.8; margin-bottom: 14px;
 }
+.presentation-text p:last-child { margin-bottom: 0; }
 
 /* ── SPECIALITES (cartes) ── */
 .specs-grid {
@@ -215,17 +240,14 @@ body {
   transition: transform 0.5s;
 }
 .spec-card:hover .card-bg { transform: scale(1.05); }
-.spec-card .card-overlay {
-  position: absolute; inset: 0; z-index: 1;
-  background: linear-gradient(
-    to top,
-    rgba(15, 40, 30, 0.85) 0%,
-    rgba(15, 40, 30, 0.4) 50%,
-    rgba(15, 40, 30, 0.1) 100%
-  );
-}
+/* Voile en dégradé supprimé : photos d'origine sans retouche */
+.spec-card .card-overlay { display: none; }
+/* Lisibilité : petit fond semi-transparent uniquement derrière le texte de la carte,
+   + ombre portée renforcée sur le texte */
 .spec-card .card-content {
-  position: relative; z-index: 2; padding: 28px;
+  position: relative; z-index: 2; padding: 20px 24px; margin: 14px;
+  background: var(--fond-texte-photo); border-radius: 10px;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.5);
 }
 .spec-card h4 {
   font-family: 'Lora', Georgia, serif;
@@ -251,9 +273,9 @@ body {
 .infos-left img {
   width: 100%; height: 100%; object-fit: cover; display: block;
 }
+/* Voile en dégradé supprimé sur la photo de l'immeuble H2O (aucun texte affiché dessus) */
 .infos-left .infos-overlay {
   position: absolute; inset: 0;
-  background: linear-gradient(to right, rgba(15,40,30,0.7), rgba(15,40,30,0.3));
   display: flex; flex-direction: column; justify-content: center;
   padding: 40px;
   color: #fff;
@@ -308,17 +330,20 @@ body {
 .avis-initiales {
   display: flex; margin-bottom: 20px;
 }
-.avis-initiale-small {
+/* Pastilles des avis : silhouette neutre (SVG) à la place de l'initiale,
+   pour ne laisser croire à aucun nom de patient */
+.avis-silhouette {
   width: 44px; height: 44px; border-radius: 50%;
   background: var(--menthe); color: var(--emeraude);
-  font-size: 16px; font-weight: 600;
   display: flex; align-items: center; justify-content: center;
   margin-left: -12px;
   border: 2px solid var(--blanc);
 }
-.avis-initiale-small:first-child {
+.avis-silhouette:first-child {
   margin-left: 0;
 }
+/* Taille de l'icône dans la pastille (couleur héritée : émeraude) */
+.avis-silhouette svg { width: 22px; height: 22px; display: block; }
 .avis-left h2 {
   font-family: 'Lora', Georgia, serif;
   font-size: 26px; font-weight: 500; margin-bottom: 12px;
@@ -381,7 +406,8 @@ body {
 @media (max-width: 768px) {
   .nav { padding: 12px 20px; gap: 12px; }
   .nav-brand { flex: 1; min-width: 0; }
-  .nav > .nav-rdv { padding: 8px 12px; font-size: 12px; white-space: nowrap; }
+  /* Bouton RDV du header sur mobile : reste compact pour tenir sur une ligne */
+  .nav > .nav-rdv { padding: 10px 14px; font-size: 13px; white-space: nowrap; }
   .nav-toggle { display: block; }
 
   /* Panneau du menu, sous le header */
@@ -405,7 +431,8 @@ body {
 
   /* Accueil */
   .carousel { height: 400px; }
-  .carousel-slide .content { left: 20px; right: 20px; bottom: 76px; }
+  /* Bloc de texte du carrousel sur mobile : fond semi-transparent plus compact */
+  .carousel-slide .content { left: 20px; right: 20px; bottom: 76px; padding: 18px 20px; }
   /* Flèches descendues en bas, de part et d'autre des points */
   .carousel-arrow { top: auto; bottom: 14px; transform: none; width: 40px; height: 40px; font-size: 16px; }
   .carousel-arrow.prev { left: 20px; }
@@ -437,13 +464,14 @@ body {
 /* ── HERO ── */
 .hero { position: relative; width: 100%; height: max(560px, calc(100vh - var(--nav-h))); height: max(560px, calc(100svh - var(--nav-h))); overflow: hidden; }
 .hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.hero .overlay {
-  position: absolute; inset: 0;
-  background: linear-gradient(135deg, rgba(15,40,30,0.65) 0%, rgba(15,40,30,0.35) 50%, rgba(15,40,30,0.15) 100%);
-}
+/* Voile coloré supprimé sur la photo du hero : photos d'origine sans retouche */
+.hero .overlay { display: none; }
+/* Lisibilité : petit fond semi-transparent uniquement derrière le bloc de texte */
 .hero .content {
   position: absolute; bottom: 64px; left: 48px; right: 48px;
   color: #fff; max-width: 640px;
+  background: var(--fond-texte-photo);
+  padding: 24px 28px; border-radius: 12px;
 }
 .hero .fil-ariane { font-size: 13px; opacity: 0.85; margin-bottom: 12px; }
 .hero .fil-ariane a { color: #fff; text-decoration: none; }
@@ -451,11 +479,15 @@ body {
 .hero h1 {
   font-family: 'Lora', Georgia, serif;
   font-size: 48px; font-weight: 400; line-height: 1.15; margin-bottom: 12px;
-  text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+  /* Ombre portée renforcée */
+  text-shadow: 0 1px 3px rgba(0,0,0,0.6), 0 2px 16px rgba(0,0,0,0.45);
+}
+/* Ombre portée renforcée sur la phrase du hero (et le fil d'Ariane) */
+.hero p, .hero .fil-ariane {
+  text-shadow: 0 1px 3px rgba(0,0,0,0.6), 0 1px 10px rgba(0,0,0,0.4);
 }
 .hero p {
-  font-size: 16px; opacity: 0.92; margin-bottom: 24px; line-height: 1.7;
-  text-shadow: 0 1px 8px rgba(0,0,0,0.3);
+  font-size: 16px; opacity: 0.95; margin-bottom: 24px; line-height: 1.7;
 }
 
 /* ── TEXTE D'INTRO ── */
@@ -677,7 +709,8 @@ body {
 }
 @media (max-width: 768px) {
   .hero { height: max(480px, calc(100svh - var(--nav-h))); }
-  .hero .content { left: 20px; right: 20px; bottom: 36px; }
+  /* Bloc de texte du hero sur mobile : fond semi-transparent plus compact */
+  .hero .content { left: 20px; right: 20px; bottom: 36px; padding: 18px 20px; }
   .hero h1 { font-size: 32px; }
   .quoi-layout { grid-template-columns: 1fr; }
   .quoi-intro { position: relative; padding: 32px 24px; }
