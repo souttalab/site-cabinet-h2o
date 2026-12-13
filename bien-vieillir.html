@@ -196,7 +196,7 @@
       <div class="quiz">
         <div class="quiz-disclaimer">
           <strong>Ce questionnaire est un outil d'orientation. Il ne constitue pas un diagnostic médical.</strong>
-          Vos réponses ne sont pas enregistrées sur ce site. Elles ne sont transmises au médecin que si vous choisissez de les envoyer. Si une question ne vous concerne pas, répondez « Non ».
+          Vos réponses restent sur votre appareil : elles ne sont ni enregistrées ni envoyées. Si une question ne vous concerne pas, répondez « Non ».
         </div>
 
         <!-- Formulaire des questions (généré par le script) -->
@@ -217,37 +217,8 @@
           </div>
 
           <div class="result-actions">
-            <button type="button" class="btn-primary" id="btnOuvrirEnvoi">Envoyer mes réponses au médecin</button>
             <a href="https://www.doctolib.fr/medecin-generaliste/la-grande-motte/julien-lagana" class="btn-secondary" target="_blank" rel="noopener noreferrer">Prendre rendez-vous</a>
-            <button type="button" class="btn-lien" id="btnFermer">Fermer sans rien envoyer</button>
-          </div>
-
-          <div class="send-panel" id="sendPanel">
-            <p>Le médecin recevra vos nom, prénom et téléphone, la spécialité concernée, vos réponses question par question, votre score et le message de résultat. Ces informations concernent votre santé et vos habitudes de vie : elles sont confidentielles et ne servent qu'à préparer votre consultation si vous prenez rendez-vous.</p>
-            <p>En cliquant sur « Préparer l'email », votre messagerie s'ouvre avec un message déjà rempli. Rien n'est envoyé tant que vous ne cliquez pas vous-même sur « Envoyer » dans votre messagerie.</p>
-            <div class="send-identite">
-              <div>
-                <label class="champ" for="patientNom">Nom</label>
-                <input type="text" id="patientNom" autocomplete="family-name" required>
-              </div>
-              <div>
-                <label class="champ" for="patientPrenom">Prénom</label>
-                <input type="text" id="patientPrenom" autocomplete="given-name" required>
-              </div>
-            </div>
-            <label class="champ" for="patientTel">Téléphone</label>
-            <input type="tel" id="patientTel" autocomplete="tel" placeholder="06 12 34 56 78" required>
-            <label class="rgpd">
-              <input type="checkbox" id="rgpdCheck">
-              <span>J'accepte que mes réponses, qui concernent ma santé, soient transmises au Dr Julien Lagana.</span>
-            </label>
-            <p class="send-rdv">Envoyer vos réponses ne vaut pas prise de rendez-vous. Pensez à <a href="https://www.doctolib.fr/medecin-generaliste/la-grande-motte/julien-lagana" target="_blank" rel="noopener noreferrer">prendre rendez-vous sur Doctolib</a> en même temps.</p>
-            <button type="button" class="btn-primary" id="btnEnvoyer" disabled>Préparer l'email</button>
-            <div class="send-status" id="sendStatus" role="status"></div>
-            <div class="send-secours" id="sendSecours" hidden>
-              <p>Votre messagerie ne s'est pas ouverte ? Copiez le message et envoyez-le à <strong id="emailMedecinAffiche"></strong>.</p>
-              <button type="button" class="btn-secondary" id="btnCopier">Copier le message</button>
-            </div>
+            <button type="button" class="btn-lien" id="btnFermer">Effacer mes réponses et recommencer</button>
           </div>
         </div>
       </div>
@@ -336,12 +307,6 @@
       }
     };
 
-    // Envoi par email (mailto) : le message part de la messagerie du patient,
-    // aucune donnée ne transite par un service tiers.
-    // TODO : remplacer par l'adresse du médecin une fois les tests terminés
-    const EMAIL_MEDECIN = "adresse-retiree";
-    const SPECIALITE = "Bien vieillir";
-
     /* ============================================
        LOGIQUE
        ============================================ */
@@ -351,17 +316,8 @@
     const elForm = document.getElementById("quizForm");
     const elResult = document.getElementById("quizResult");
     const elBox = document.getElementById("resultBox");
-    const elSendPanel = document.getElementById("sendPanel");
-    const elRgpd = document.getElementById("rgpdCheck");
-    const elBtnEnvoyer = document.getElementById("btnEnvoyer");
-    const elStatus = document.getElementById("sendStatus");
-    const elNom = document.getElementById("patientNom");
-    const elPrenom = document.getElementById("patientPrenom");
-    const elTel = document.getElementById("patientTel");
-    const elSecours = document.getElementById("sendSecours");
 
     let dernierResultat = null;
-    let dernierMessage = "";
 
     // Construction des questions
     QUESTIONS.forEach((q, i) => {
@@ -433,106 +389,19 @@
 
       elForm.style.display = "none";
       elResult.classList.add("visible");
-      elSendPanel.classList.remove("visible");
-      elStatus.textContent = "";
-      elStatus.className = "send-status";
       elResult.scrollIntoView({ behavior: "smooth", block: "start" });
     });
 
     // Fermer sans rien envoyer : on efface tout et on revient au début
     document.getElementById("btnFermer").addEventListener("click", () => {
       document.querySelectorAll("#quizQuestions input").forEach(i => { i.checked = false; });
-      elNom.value = "";
-      elPrenom.value = "";
-      elTel.value = "";
-      elSecours.hidden = true;
-      dernierMessage = "";
-      elRgpd.checked = false;
-      elBtnEnvoyer.disabled = true;
       dernierResultat = null;
       elResult.classList.remove("visible");
-      elSendPanel.classList.remove("visible");
       elForm.style.display = "block";
       majProgression();
       document.getElementById("questionnaire").scrollIntoView({ behavior: "smooth", block: "start" });
     });
 
-    document.getElementById("btnOuvrirEnvoi").addEventListener("click", () => {
-      elSendPanel.classList.add("visible");
-      elSendPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    });
-
-    // Le bouton ne s'active que si la case est cochée et les champs remplis
-    function telValide(tel) {
-      return tel.replace(/\D/g, "").length >= 10;
-    }
-    function formulaireValide() {
-      return elRgpd.checked
-        && elNom.value.trim() !== ""
-        && elPrenom.value.trim() !== ""
-        && telValide(elTel.value);
-    }
-    function majBoutonEnvoi() {
-      elBtnEnvoyer.disabled = !formulaireValide();
-    }
-    [elRgpd, elNom, elPrenom, elTel].forEach(el => {
-      el.addEventListener("input", majBoutonEnvoi);
-      el.addEventListener("change", majBoutonEnvoi);
-    });
-
-    elBtnEnvoyer.addEventListener("click", () => {
-      if (!dernierResultat || !formulaireValide()) return;
-      const r = dernierResultat;
-      const nom = elNom.value.trim();
-      const prenom = elPrenom.value.trim();
-      const tel = elTel.value.trim();
-
-      // Corps du mail en texte brut (les retours à la ligne doivent être \r\n dans un mailto)
-      const lignes = [
-      "Bonjour Docteur,",
-      "",
-      "Je vous transmets mes réponses au questionnaire d'orientation " + SPECIALITE + " du site du cabinet.",
-      "",
-      "--- PATIENT ---",
-      "Nom : " + nom,
-      "Prénom : " + prenom,
-      "Téléphone : " + tel,
-      "",
-      "--- RÉSULTAT ---",
-      "Score : " + r.score + " / " + r.max,
-      "Niveau : " + MESSAGES[r.niveau].titre,
-      "",
-      "--- RÉPONSES ---"
-      ].concat(r.lignes, [
-      "",
-      "Questionnaire d'orientation, ne constitue pas un diagnostic médical."
-      ]);
-      dernierMessage = lignes.join("\r\n");
-
-      const sujet = "Questionnaire " + SPECIALITE + " - " + prenom + " " + nom;
-      const lien = "mailto:" + EMAIL_MEDECIN
-        + "?subject=" + encodeURIComponent(sujet)
-        + "&body=" + encodeURIComponent(dernierMessage);
-      window.location.href = lien;
-
-      elStatus.className = "send-status ok";
-      elStatus.textContent = "Votre messagerie va s'ouvrir avec le message prêt. Vérifiez-le puis cliquez sur Envoyer. Pensez aussi à prendre rendez-vous sur Doctolib.";
-      document.getElementById("emailMedecinAffiche").textContent = EMAIL_MEDECIN;
-      elSecours.hidden = false;
-    });
-
-    // Solution de secours si aucune messagerie n'est configurée sur l'appareil
-    document.getElementById("btnCopier").addEventListener("click", async () => {
-      if (!dernierMessage) return;
-      try {
-        await navigator.clipboard.writeText(dernierMessage);
-        elStatus.className = "send-status ok";
-        elStatus.textContent = "Message copié. Collez-le dans un email adressé à " + EMAIL_MEDECIN + ".";
-      } catch (e) {
-        elStatus.className = "send-status erreur";
-        elStatus.textContent = "La copie automatique a échoué. Vous pouvez aussi prendre rendez-vous directement et en parler en consultation.";
-      }
-    });
   </script>
 
 </body>

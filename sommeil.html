@@ -203,20 +203,31 @@
       <div class="quiz">
         <div class="quiz-disclaimer">
           <strong>Ce questionnaire est un outil d'orientation. Il ne constitue pas un diagnostic médical.</strong>
-          Vos réponses ne sont pas enregistrées sur ce site. Elles ne sont transmises au médecin que si vous choisissez de les envoyer. Si une question ne vous concerne pas, répondez « Non ».
+          Vos réponses restent sur votre appareil : elles ne sont ni enregistrées ni envoyées. Si une question ne vous concerne pas, répondez « Non ».
         </div>
 
         <!-- Formulaire des questions (généré par le script) -->
         <div id="quizForm">
           <div id="quizQuestions"></div>
-          <div class="quiz-footer">
+          <div class="quiz-footer" id="quizFooter">
             <button type="button" class="btn-primary" id="quizSubmit" disabled>Voir mon résultat</button>
             <span class="quiz-progress" id="quizProgress"></span>
           </div>
         </div>
 
-        <!-- Résultat -->
+        <!-- Résultat + récapitulatif : seule partie imprimée (voir @media print dans style.css).
+             Rien n'est envoyé ni enregistré : tout reste sur l'appareil du patient. -->
         <div class="quiz-result" id="quizResult">
+
+          <!-- En-tête du document imprimé (masqué à l'écran) -->
+          <div class="recap-entete">
+            <p class="recap-cabinet"><strong>Dr Julien Lagana</strong><br>Cabinet médical – Immeuble H2O, La Grande-Motte</p>
+            <p class="recap-date" id="recapDate"></p>
+            <p class="recap-patient" id="recapPatient" hidden></p>
+            <h3 class="recap-titre" id="recapTitre"></h3>
+          </div>
+
+          <!-- Message de résultat -->
           <div class="result-box" id="resultBox">
             <div class="result-score" id="resultScore"></div>
             <h3 id="resultTitre"></h3>
@@ -224,39 +235,36 @@
             <p class="result-alerte" id="resultAlerte"></p>
           </div>
 
-          <div class="result-actions">
-            <button type="button" class="btn-primary" id="btnOuvrirEnvoi">Envoyer mes réponses au médecin</button>
-            <a href="https://www.doctolib.fr/medecin-generaliste/la-grande-motte/julien-lagana" class="btn-secondary" target="_blank" rel="noopener noreferrer">Prendre rendez-vous</a>
-            <button type="button" class="btn-lien" id="btnFermer">Fermer sans rien envoyer</button>
+          <!-- Récapitulatif : chaque question avec la réponse donnée, puis le score -->
+          <div class="recap">
+            <h4 class="recap-intitule">Récapitulatif de vos réponses</h4>
+            <p class="recap-profil" id="recapProfil" hidden></p>
+            <ol class="recap-liste" id="recapListe"></ol>
+            <p class="recap-score" id="recapScore"></p>
+          </div>
+          <p class="recap-mention">Questionnaire d'orientation, ne constitue pas un diagnostic médical.</p>
+
+          <!-- Nom et prénom facultatifs, uniquement pour le document -->
+          <div class="recap-identite no-print">
+            <p class="recap-identite-info">Ces informations restent sur votre appareil et ne sont envoyées nulle part. Elles servent uniquement à apparaître sur votre document.</p>
+            <div class="recap-identite-champs">
+              <div>
+                <label class="champ" for="patientNom">Nom (facultatif)</label>
+                <input type="text" id="patientNom" autocomplete="family-name">
+              </div>
+              <div>
+                <label class="champ" for="patientPrenom">Prénom (facultatif)</label>
+                <input type="text" id="patientPrenom" autocomplete="given-name">
+              </div>
+            </div>
           </div>
 
-          <div class="send-panel" id="sendPanel">
-            <p>Le médecin recevra vos nom, prénom et téléphone, la spécialité concernée, vos réponses question par question, votre score et le message de résultat. Cela peut l'aider à préparer votre consultation si vous prenez rendez-vous.</p>
-            <p>En cliquant sur « Préparer l'email », votre messagerie s'ouvre avec un message déjà rempli. Rien n'est envoyé tant que vous ne cliquez pas vous-même sur « Envoyer » dans votre messagerie.</p>
-            <div class="send-identite">
-              <div>
-                <label class="champ" for="patientNom">Nom</label>
-                <input type="text" id="patientNom" autocomplete="family-name" required>
-              </div>
-              <div>
-                <label class="champ" for="patientPrenom">Prénom</label>
-                <input type="text" id="patientPrenom" autocomplete="given-name" required>
-              </div>
-            </div>
-            <label class="champ" for="patientTel">Téléphone</label>
-            <input type="tel" id="patientTel" autocomplete="tel" placeholder="06 12 34 56 78" required>
-            <label class="rgpd">
-              <input type="checkbox" id="rgpdCheck">
-              <span>J'accepte que mes réponses soient transmises au Dr Julien Lagana.</span>
-            </label>
-            <p class="send-rdv">Envoyer vos réponses ne vaut pas prise de rendez-vous. Pensez à <a href="https://www.doctolib.fr/medecin-generaliste/la-grande-motte/julien-lagana" target="_blank" rel="noopener noreferrer">prendre rendez-vous sur Doctolib</a> en même temps.</p>
-            <button type="button" class="btn-primary" id="btnEnvoyer" disabled>Préparer l'email</button>
-            <div class="send-status" id="sendStatus" role="status"></div>
-            <div class="send-secours" id="sendSecours" hidden>
-              <p>Votre messagerie ne s'est pas ouverte ? Copiez le message et envoyez-le à <strong id="emailMedecinAffiche"></strong>.</p>
-              <button type="button" class="btn-secondary" id="btnCopier">Copier le message</button>
-            </div>
+          <div class="result-actions no-print">
+            <button type="button" class="btn-primary" id="btnImprimer">Imprimer ou enregistrer en PDF</button>
+            <a href="https://www.doctolib.fr/medecin-generaliste/la-grande-motte/julien-lagana" class="btn-secondary" target="_blank" rel="noopener noreferrer">Prendre rendez-vous</a>
+            <button type="button" class="btn-lien" id="btnFermer">Effacer mes réponses et recommencer</button>
           </div>
+          <p class="recap-consigne no-print">Apportez ce document ou montrez-le au médecin lors de votre consultation.</p>
         </div>
       </div>
     </div>
@@ -299,259 +307,54 @@
     <div class="footer-bottom">© 2026 Cabinet médical — Immeuble H2O, 55 Avenue de Melgueil, 34280 La Grande-Motte</div>
   </footer>
 
-  <!-- QUESTIONNAIRE JS -->
+  <!-- QUESTIONNAIRE : configuration propre à la page (questions, seuils, messages).
+       La logique commune est dans questionnaire.js. -->
   <script>
-    /* ============================================
-       CONFIGURATION DU QUESTIONNAIRE
-       (questions et seuils à faire valider par le médecin)
-       ============================================ */
+    window.CONFIG_QUESTIONNAIRE = {
+      // Titre imprimé en haut du document
+      titre: "Questionnaire d'orientation — Sommeil",
 
-    // "poids" : importance de la question dans le score (1 = normal, 2 = double)
-    // "alerte" : si la réponse est "Oui", un message de prudence s'affiche (somnolence au volant)
-    const QUESTIONS = [
-      { texte: "Vous mettez plus de 30 minutes à vous endormir.", poids: 1 },
-      { texte: "Vous vous réveillez la nuit et avez du mal à vous rendormir.", poids: 1 },
-      { texte: "Vous vous levez plusieurs fois par nuit pour uriner.", poids: 1 },
-      { texte: "Vous vous sentez fatigué au réveil, même après une nuit de durée suffisante.", poids: 1 },
-      { texte: "Vous vous réveillez avec des maux de tête.", poids: 1 },
-      { texte: "On vous dit que vous ronflez fort ou que votre respiration s'arrête pendant la nuit.", poids: 2 },
-      { texte: "Vous avez des moments de somnolence en journée (au travail, devant un écran, en conduisant).", poids: 2, alerte: true },
-      { texte: "Vos horaires de coucher et de lever varient fortement d'un jour à l'autre.", poids: 1 },
-      // Syndrome des jambes sans repos
-      { texte: "Le soir ou au coucher, vous ressentez des sensations désagréables dans les jambes (fourmillements, tiraillements, impatiences).", poids: 1 },
-      { texte: "Ces sensations vous obligent à bouger les jambes ou à vous lever, et elles se calment quand vous bougez.", poids: 1 },
-      { texte: "Ces sensations dans les jambes vous empêchent de vous endormir ou vous réveillent la nuit.", poids: 1 },
-      { texte: "Vos difficultés de sommeil ont un effet sur votre humeur, votre concentration ou votre quotidien.", poids: 1 }
-    ];
+      // "poids" : importance de la question dans le score (1 = normal, 2 = double)
+      // "alerte" : si la réponse est "Oui", un message de prudence s'affiche (somnolence au volant)
+      questions: [
+        { texte: "Vous mettez plus de 30 minutes à vous endormir.", poids: 1 },
+        { texte: "Vous vous réveillez la nuit et avez du mal à vous rendormir.", poids: 1 },
+        { texte: "Vous vous levez plusieurs fois par nuit pour uriner.", poids: 1 },
+        { texte: "Vous vous sentez fatigué au réveil, même après une nuit de durée suffisante.", poids: 1 },
+        { texte: "Vous vous réveillez avec des maux de tête.", poids: 1 },
+        { texte: "On vous dit que vous ronflez fort ou que votre respiration s'arrête pendant la nuit.", poids: 2 },
+        { texte: "Vous avez des moments de somnolence en journée (au travail, devant un écran, en conduisant).", poids: 2, alerte: true },
+        { texte: "Vos horaires de coucher et de lever varient fortement d'un jour à l'autre.", poids: 1 },
+        // Syndrome des jambes sans repos
+        { texte: "Le soir ou au coucher, vous ressentez des sensations désagréables dans les jambes (fourmillements, tiraillements, impatiences).", poids: 1 },
+        { texte: "Ces sensations vous obligent à bouger les jambes ou à vous lever, et elles se calment quand vous bougez.", poids: 1 },
+        { texte: "Ces sensations dans les jambes vous empêchent de vous endormir ou vous réveillent la nuit.", poids: 1 },
+        { texte: "Vos difficultés de sommeil ont un effet sur votre humeur, votre concentration ou votre quotidien.", poids: 1 }
+      ],
 
-    const REPONSES = [
-      { label: "Oui", points: 2 },
-      { label: "Parfois", points: 1 },
-      { label: "Non", points: 0 }
-    ];
+      // Score maximum = 2 x (somme des poids) = 28 (calculé automatiquement)
+      seuilMoyen: 2,   // à partir de ce score : niveau "moyen" (un seul "Oui" suffit, demande du médecin)
+      seuilEleve: 19,  // à partir de ce score : niveau "élevé" (19/28, même proportion que l'ancien 15/22)
 
-    // Score maximum = 2 x (somme des poids) = 28 (calculé automatiquement)
-    const SEUIL_MOYEN = 2;   // à partir de ce score : niveau "moyen" (un seul "Oui" suffit, demande du médecin)
-    const SEUIL_ELEVE = 19;  // à partir de ce score : niveau "élevé" (19/28, même proportion que l'ancien 15/22)
-
-    const MESSAGES = {
-      faible: {
-        titre: "Vos réponses ne suggèrent pas de difficulté marquée",
-        texte: "D'après vos réponses, votre sommeil semble peu perturbé. Si vous ressentez malgré tout une gêne, vous pouvez en parler lors d'une consultation."
+      messages: {
+        faible: {
+          titre: "Vos réponses ne suggèrent pas de difficulté marquée",
+          texte: "D'après vos réponses, votre sommeil semble peu perturbé. Si vous ressentez malgré tout une gêne, vous pouvez en parler lors d'une consultation."
+        },
+        moyen: {
+          titre: "Quelques signes méritent d'être évoqués",
+          texte: "Certaines de vos réponses correspondent à des difficultés de sommeil qui peuvent retentir sur votre quotidien. En parler avec un médecin peut aider à mieux comprendre ce qui se passe."
+        },
+        eleve: {
+          titre: "Une consultation pourrait vous être utile",
+          texte: "Vos réponses signalent plusieurs difficultés de sommeil. Il serait pertinent d'en parler avec un médecin afin d'en rechercher l'origine."
+        }
       },
-      moyen: {
-        titre: "Quelques signes méritent d'être évoqués",
-        texte: "Certaines de vos réponses correspondent à des difficultés de sommeil qui peuvent retentir sur votre quotidien. En parler avec un médecin peut aider à mieux comprendre ce qui se passe."
-      },
-      eleve: {
-        titre: "Une consultation pourrait vous être utile",
-        texte: "Vos réponses signalent plusieurs difficultés de sommeil. Il serait pertinent d'en parler avec un médecin afin d'en rechercher l'origine."
-      }
+      // Message affiché si une question marquée "alerte" reçoit la réponse "Oui"
+      messageAlerte: "Vous indiquez une somnolence en journée : si cela arrive en conduisant, évitez de prendre le volant et parlez-en rapidement à un médecin."
     };
-
-    // Envoi par email (mailto) : le message part de la messagerie du patient,
-    // aucune donnée ne transite par un service tiers.
-    // TODO : remplacer par l'adresse du médecin une fois les tests terminés
-    const EMAIL_MEDECIN = "adresse-retiree";
-    const SPECIALITE = "Sommeil";
-
-    /* ============================================
-       LOGIQUE
-       ============================================ */
-    const elQuestions = document.getElementById("quizQuestions");
-    const elSubmit = document.getElementById("quizSubmit");
-    const elProgress = document.getElementById("quizProgress");
-    const elForm = document.getElementById("quizForm");
-    const elResult = document.getElementById("quizResult");
-    const elBox = document.getElementById("resultBox");
-    const elSendPanel = document.getElementById("sendPanel");
-    const elRgpd = document.getElementById("rgpdCheck");
-    const elBtnEnvoyer = document.getElementById("btnEnvoyer");
-    const elStatus = document.getElementById("sendStatus");
-    const elNom = document.getElementById("patientNom");
-    const elPrenom = document.getElementById("patientPrenom");
-    const elTel = document.getElementById("patientTel");
-    const elSecours = document.getElementById("sendSecours");
-
-    let dernierResultat = null;
-    let dernierMessage = "";
-
-    // Construction des questions
-    QUESTIONS.forEach((q, i) => {
-      const bloc = document.createElement("div");
-      bloc.className = "quiz-q";
-      const p = document.createElement("p");
-      p.textContent = (i + 1) + ". " + q.texte;
-      const choix = document.createElement("div");
-      choix.className = "quiz-choix";
-      choix.setAttribute("role", "radiogroup");
-      REPONSES.forEach((r, j) => {
-        const label = document.createElement("label");
-        const input = document.createElement("input");
-        input.type = "radio";
-        input.name = "q" + i;
-        input.value = j;
-        input.addEventListener("change", majProgression);
-        const span = document.createElement("span");
-        span.textContent = r.label;
-        label.appendChild(input);
-        label.appendChild(span);
-        choix.appendChild(label);
-      });
-      bloc.appendChild(p);
-      bloc.appendChild(choix);
-      elQuestions.appendChild(bloc);
-    });
-
-    function nbRepondues() {
-      return QUESTIONS.filter((_, i) => document.querySelector('input[name="q' + i + '"]:checked')).length;
-    }
-
-    function majProgression() {
-      const n = nbRepondues();
-      elProgress.textContent = n + " / " + QUESTIONS.length + " questions répondues";
-      elSubmit.disabled = n < QUESTIONS.length;
-    }
-    majProgression();
-
-    function calculer() {
-      let score = 0;
-      let max = 0;
-      const lignes = [];
-      let alerteSomnolence = false;
-
-      QUESTIONS.forEach((q, i) => {
-        const coche = document.querySelector('input[name="q' + i + '"]:checked');
-        const rep = REPONSES[parseInt(coche.value, 10)];
-        score += rep.points * q.poids;
-        max += REPONSES[0].points * q.poids;
-        lignes.push((i + 1) + ". " + q.texte + " -> " + rep.label);
-        if (q.alerte && rep.label === "Oui") alerteSomnolence = true;
-      });
-
-      let niveau = "faible";
-      if (score >= SEUIL_ELEVE) niveau = "eleve";
-      else if (score >= SEUIL_MOYEN) niveau = "moyen";
-
-      return { score, max, niveau, lignes, alerteSomnolence };
-    }
-
-    elSubmit.addEventListener("click", () => {
-      const r = calculer();
-      dernierResultat = r;
-      const m = MESSAGES[r.niveau];
-
-      document.getElementById("resultScore").textContent = "Score : " + r.score + " / " + r.max;
-      document.getElementById("resultTitre").textContent = m.titre;
-      document.getElementById("resultTexte").textContent = m.texte;
-      document.getElementById("resultAlerte").textContent = r.alerteSomnolence
-        ? "Vous indiquez une somnolence en journée : si cela arrive en conduisant, évitez de prendre le volant et parlez-en rapidement à un médecin."
-        : "";
-      elBox.className = "result-box niveau-" + r.niveau;
-
-      elForm.style.display = "none";
-      elResult.classList.add("visible");
-      elSendPanel.classList.remove("visible");
-      elStatus.textContent = "";
-      elStatus.className = "send-status";
-      elResult.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
-
-    // Fermer sans rien envoyer : on efface tout et on revient au début
-    document.getElementById("btnFermer").addEventListener("click", () => {
-      document.querySelectorAll("#quizQuestions input").forEach(i => { i.checked = false; });
-      elNom.value = "";
-      elPrenom.value = "";
-      elTel.value = "";
-      elSecours.hidden = true;
-      dernierMessage = "";
-      elRgpd.checked = false;
-      elBtnEnvoyer.disabled = true;
-      dernierResultat = null;
-      elResult.classList.remove("visible");
-      elSendPanel.classList.remove("visible");
-      elForm.style.display = "block";
-      majProgression();
-      document.getElementById("questionnaire").scrollIntoView({ behavior: "smooth", block: "start" });
-    });
-
-    document.getElementById("btnOuvrirEnvoi").addEventListener("click", () => {
-      elSendPanel.classList.add("visible");
-      elSendPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    });
-
-    // Le bouton ne s'active que si la case est cochée et les champs remplis
-    function telValide(tel) {
-      return tel.replace(/\D/g, "").length >= 10;
-    }
-    function formulaireValide() {
-      return elRgpd.checked
-        && elNom.value.trim() !== ""
-        && elPrenom.value.trim() !== ""
-        && telValide(elTel.value);
-    }
-    function majBoutonEnvoi() {
-      elBtnEnvoyer.disabled = !formulaireValide();
-    }
-    [elRgpd, elNom, elPrenom, elTel].forEach(el => {
-      el.addEventListener("input", majBoutonEnvoi);
-      el.addEventListener("change", majBoutonEnvoi);
-    });
-
-    elBtnEnvoyer.addEventListener("click", () => {
-      if (!dernierResultat || !formulaireValide()) return;
-      const r = dernierResultat;
-      const nom = elNom.value.trim();
-      const prenom = elPrenom.value.trim();
-      const tel = elTel.value.trim();
-
-      // Corps du mail en texte brut (les retours à la ligne doivent être \r\n dans un mailto)
-      const lignes = [
-      "Bonjour Docteur,",
-      "",
-      "Je vous transmets mes réponses au questionnaire d'orientation " + SPECIALITE + " du site du cabinet.",
-      "",
-      "--- PATIENT ---",
-      "Nom : " + nom,
-      "Prénom : " + prenom,
-      "Téléphone : " + tel,
-      "",
-      "--- RÉSULTAT ---",
-      "Score : " + r.score + " / " + r.max,
-      "Niveau : " + MESSAGES[r.niveau].titre,
-      "",
-      "--- RÉPONSES ---"
-      ].concat(r.lignes, [
-      "",
-      "Questionnaire d'orientation, ne constitue pas un diagnostic médical."
-      ]);
-      dernierMessage = lignes.join("\r\n");
-
-      const sujet = "Questionnaire " + SPECIALITE + " - " + prenom + " " + nom;
-      const lien = "mailto:" + EMAIL_MEDECIN
-        + "?subject=" + encodeURIComponent(sujet)
-        + "&body=" + encodeURIComponent(dernierMessage);
-      window.location.href = lien;
-
-      elStatus.className = "send-status ok";
-      elStatus.textContent = "Votre messagerie va s'ouvrir avec le message prêt. Vérifiez-le puis cliquez sur Envoyer. Pensez aussi à prendre rendez-vous sur Doctolib.";
-      document.getElementById("emailMedecinAffiche").textContent = EMAIL_MEDECIN;
-      elSecours.hidden = false;
-    });
-
-    // Solution de secours si aucune messagerie n'est configurée sur l'appareil
-    document.getElementById("btnCopier").addEventListener("click", async () => {
-      if (!dernierMessage) return;
-      try {
-        await navigator.clipboard.writeText(dernierMessage);
-        elStatus.className = "send-status ok";
-        elStatus.textContent = "Message copié. Collez-le dans un email adressé à " + EMAIL_MEDECIN + ".";
-      } catch (e) {
-        elStatus.className = "send-status erreur";
-        elStatus.textContent = "La copie automatique a échoué. Vous pouvez aussi prendre rendez-vous directement et en parler en consultation.";
-      }
-    });
   </script>
+  <script src="questionnaire.js"></script>
 
 </body>
 </html>

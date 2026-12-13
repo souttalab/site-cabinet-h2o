@@ -690,27 +690,104 @@ body {
 .result-alerte { margin-top: 12px; font-weight: 500; }
 .result-actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 24px; }
 
-.send-panel { display: none; margin-top: 24px; padding: 24px; background: var(--sable); border-radius: 12px; }
-.send-panel.visible { display: block; }
-.send-panel p { font-size: 14px; line-height: 1.7; margin-bottom: 14px; }
-.send-panel label.champ { display: block; font-size: 13px; font-weight: 500; margin-bottom: 6px; }
-.send-panel input[type="text"],
-.send-panel input[type="tel"] {
-  width: 100%; padding: 10px 14px; border-radius: 8px; border: 1px solid var(--border-light);
-  font-size: 14px; font-family: inherit; margin-bottom: 16px; background: var(--blanc);
-}
-.rgpd { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.6; margin-bottom: 16px; }
-.rgpd input { margin-top: 4px; }
-.send-status { margin-top: 14px; font-size: 14px; line-height: 1.6; }
-.send-status.ok { color: var(--emeraude); font-weight: 500; }
-.send-status.erreur { color: #8A3B2E; }
+/* Pas de message d'alerte : on ne réserve pas d'espace vide */
+.result-alerte:empty { display: none; }
 
-.send-identite { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
-.send-rdv { font-size: 14px; line-height: 1.6; margin-bottom: 16px; }
-.send-rdv a { color: var(--emeraude); font-weight: 500; }
-.send-secours { margin-top: 14px; }
-.send-secours p { margin-bottom: 10px; }
-@media (max-width: 600px) { .send-identite { grid-template-columns: 1fr; } }
+/* ── RÉCAPITULATIF DU QUESTIONNAIRE (écran) ──
+   (l'ancien panneau d'envoi par email a été supprimé : rien n'est envoyé) */
+
+/* En-tête du document : visible uniquement à l'impression */
+.recap-entete { display: none; }
+
+/* Liste des questions avec la réponse donnée */
+.recap { margin-top: 24px; }
+.recap-intitule {
+  font-family: 'Lora', Georgia, serif; font-size: 19px; font-weight: 500; margin-bottom: 12px;
+}
+.recap-profil { font-size: 14px; margin-bottom: 10px; }
+.recap-liste { padding-left: 22px; }
+.recap-liste li {
+  font-size: 14px; line-height: 1.55; padding: 8px 0;
+  border-bottom: 0.5px solid var(--border-light);
+}
+.recap-liste li:last-child { border-bottom: none; }
+/* Réponse donnée : en émeraude, poussée à la fin de la ligne */
+.recap-r { color: var(--emeraude); font-weight: 600; white-space: nowrap; margin-left: 6px; }
+.recap-score { margin-top: 12px; font-size: 15px; font-weight: 600; }
+.recap-mention { margin-top: 12px; font-size: 13px; font-style: italic; color: var(--vert-sombre); opacity: 0.8; }
+
+/* Nom et prénom facultatifs (pour le document uniquement) */
+.recap-identite {
+  margin-top: 24px; padding: 20px 24px; background: var(--sable); border-radius: 12px;
+}
+.recap-identite-info { font-size: 14px; line-height: 1.6; margin-bottom: 14px; }
+.recap-identite-champs { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+.recap-identite label.champ { display: block; font-size: 13px; font-weight: 500; margin-bottom: 6px; }
+.recap-identite input[type="text"] {
+  width: 100%; padding: 10px 14px; border-radius: 8px; border: 1px solid var(--border-light);
+  font-size: 14px; font-family: inherit; background: var(--blanc);
+}
+/* Consigne sous le bouton d'impression */
+.recap-consigne { margin-top: 14px; font-size: 14px; font-weight: 500; }
+@media (max-width: 600px) { .recap-identite-champs { grid-template-columns: 1fr; gap: 12px; } }
+
+/* ── IMPRESSION DU RÉCAPITULATIF ──
+   Active seulement quand un résultat est affiché (classe posée par questionnaire.js).
+   N'imprime que le document : en-tête du cabinet, nom/prénom, date, titre,
+   questions et réponses, score et message. Noir sur blanc, format A4. */
+@media print {
+  @page { size: A4; margin: 15mm; }
+
+  /* Tout le reste de la page est masqué : header, menu, photos, sections, footer */
+  body.impression-questionnaire { background: #fff; color: #000; font-size: 10.5pt; line-height: 1.4; }
+  body.impression-questionnaire > :not(#questionnaire) { display: none !important; }
+
+  /* Dans la section du questionnaire : on masque titres, avertissement, formulaire et boutons */
+  body.impression-questionnaire #questionnaire .section-title,
+  body.impression-questionnaire #questionnaire .section-subtitle,
+  body.impression-questionnaire .quiz-disclaimer,
+  body.impression-questionnaire #quizForm,
+  body.impression-questionnaire .no-print,
+  body.impression-questionnaire #resultScore { display: none !important; }
+
+  /* Mise en page sobre : aucun fond, aucune ombre, texte noir */
+  body.impression-questionnaire #questionnaire,
+  body.impression-questionnaire #questionnaire * {
+    background: transparent !important; box-shadow: none !important; color: #000 !important;
+  }
+  body.impression-questionnaire #questionnaire { padding: 0 !important; }
+  body.impression-questionnaire .container,
+  body.impression-questionnaire .quiz { max-width: none; margin: 0; padding: 0; border-radius: 0; }
+
+  /* Ordre du document : en-tête, questions et réponses, puis score et message */
+  body.impression-questionnaire .quiz-result.visible { display: flex !important; flex-direction: column; }
+  body.impression-questionnaire .recap-entete { display: block; order: 1; }
+  body.impression-questionnaire .recap { order: 2; margin-top: 0; }
+  body.impression-questionnaire .recap-mention { order: 4; }
+
+  /* En-tête du cabinet */
+  .recap-entete { border-bottom: 1px solid #000; padding-bottom: 8pt; margin-bottom: 12pt; }
+  .recap-cabinet { font-size: 11pt; line-height: 1.4; }
+  .recap-date, .recap-patient { font-size: 10.5pt; margin-top: 4pt; }
+  .recap-titre { font-family: 'Lora', Georgia, serif; font-size: 15pt; font-weight: 600; margin-top: 10pt; }
+
+  /* Questions et réponses, compactes pour tenir sur une page */
+  .recap-intitule { font-size: 12pt; margin-bottom: 6pt; }
+  .recap-liste { padding-left: 16pt; }
+  .recap-liste li { font-size: 10pt; padding: 3pt 0; border-bottom: 0.5pt solid #999; break-inside: avoid; }
+  .recap-r { font-weight: 700; }
+  .recap-score { font-size: 11pt; margin-top: 8pt; }
+
+  /* Message de résultat : simple cadre noir */
+  body.impression-questionnaire .result-box {
+    order: 3;
+    border: 1pt solid #000 !important; border-radius: 0; padding: 8pt 10pt; margin-top: 10pt;
+    break-inside: avoid;
+  }
+  .result-box h3 { font-size: 12pt; margin-bottom: 4pt; }
+  .result-box p { font-size: 10pt; line-height: 1.45; }
+  .recap-mention { font-size: 9pt; margin-top: 8pt; opacity: 1; }
+}
 
 /* ── CTA FINAL ── */
 .cta-final { text-align: center; }
